@@ -43,7 +43,7 @@ module WooaCatSite
       path = File.join(site.source, "_rawdata/#{file}.json")
       return [] unless File.exist?(path)
 
-      lots = WooaCat.lot_index(site.source, "_rawdata/#{file}_raw.json")
+      lots = WooaCat.lot_index(site.source, "_lot/#{file}.json")
       JSON.parse(File.read(path, encoding: 'utf-8')).reject { |r| r['slug'].to_s.empty? }.map do |r|
         cats, sub, texts = yield(r)
         text = texts.map { |t| t.to_s.gsub(/<[^>]+>/, ' ').gsub(/\s+/, ' ').strip }.reject(&:empty?).join(' · ')
